@@ -1,0 +1,71 @@
+.sectionWrapper {
+  background: #ffffff;
+}
+
+.marqueeContainer {
+  width: 100%;
+}
+
+.marqueeTrack {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  animation: scrollLeft 30s linear infinite;
+}
+
+.marqueeTrack:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrollLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.cardItem {
+  width: 364px;
+  height: 636px;
+  flex-shrink: 0;
+}
+
+.phoneImage {
+  width: 364px;
+  height: 636px;
+  object-fit: fill;
+  border-radius: 36px;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .cardItem {
+    width: 300px;
+    height: 524px;
+  }
+  .phoneImage {
+    width: 300px;
+    height: 524px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cardItem {
+    width: 230px;
+    height: 401px;
+  }
+  .phoneImage {
+    width: 230px;
+    height: 401px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cardItem {
+    width: 180px;
+    height: 314px;
+  }
+  .phoneImage {
+    width: 180px;
+    height: 314px;
+  }
+}

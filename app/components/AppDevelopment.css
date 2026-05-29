@@ -1,0 +1,448 @@
+/* ==========================================
+   AppDevelopment Component Styles
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+/* ==================== SECTION WRAPPER ==================== */
+.app-development-section {
+  position: relative;
+  overflow: hidden;
+  background: #F5F9FF;
+  font-family: 'Inter', sans-serif;
+  padding: 60px 0;
+}
+
+/* ==================== CONTAINER ==================== */
+.app-dev-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== BLOCK — no isolated box, just padding + divider ==================== */
+.app-dev-block {
+  padding: 60px 0;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.app-dev-block.visible {
+  animation: fadeInSection 0.8s ease forwards;
+}
+
+/* Thin divider between sections instead of large gaps */
+.app-dev-block + .app-dev-block {
+  border-top: 1px solid #dde8f5;
+}
+
+/* Remove all per-block bottom margins */
+.android-block,
+.ios-block,
+.hybrid-block,
+.blockchain-block {
+  margin-bottom: 0;
+}
+
+/* ==================== CONTENT ==================== */
+.app-dev-content {
+  max-width: 586px;
+  margin-left: 40px;
+}
+
+.app-dev-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.15;
+  color: #000000;
+  margin-bottom: 16px;
+  margin-top: 0;
+}
+
+.app-dev-desc {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #515151;
+  margin-bottom: 24px;
+}
+
+.app-dev-desc p {
+  margin-bottom: 14px;
+}
+
+.app-dev-desc ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 14px;
+}
+
+.app-dev-desc ul li {
+  position: relative;
+  margin-bottom: 12px;
+  padding-left: 28px;
+  color: #515151;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.app-dev-desc ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0A50A5;
+  transform: translateY(-50%);
+}
+
+/* ==================== READ MORE / READ LESS BUTTON ==================== */
+.app-dev-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 187px;
+  height: 57px;
+  border-radius: 20px;
+  padding: 18px 50px;
+  background: #0A50A5;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 100%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  outline: none;
+}
+
+.app-dev-btn:hover {
+  background: #083d7e;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(10, 80, 165, 0.35);
+  color: #FFFFFF;
+}
+
+.app-dev-btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(10, 80, 165, 0.25);
+}
+
+.app-dev-btn:focus-visible {
+  outline: 3px solid rgba(10, 80, 165, 0.5);
+  outline-offset: 3px;
+}
+
+/* ==================== IMAGES WITH BG DECORATOR ==================== */
+.app-dev-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-with-bg {
+  position: relative;
+  overflow: visible;
+}
+
+.section-image {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.section-bg-img {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Android + Hybrid bg */
+.android-block .section-bg-img,
+.hybrid-block .section-bg-img {
+  width: 500px;
+  height: 540px;
+  opacity: 0.95;
+  transform: rotate(-10.16deg);
+}
+
+.hybrid-block .section-bg-img {
+  top: 40px;
+}
+
+/* iOS + Blockchain bg */
+.ios-block .section-bg-img,
+.blockchain-block .section-bg-img {
+  width: 650px;
+  height: 740px;
+  opacity: 1;
+  transform: rotate(-10.16deg);
+}
+
+.section-bg-left {
+  bottom: -30px;
+  left: -230px;
+}
+
+.section-bg-right {
+  top: -290px;
+  right: -260px;
+}
+
+/* ==================== EXPANDED CONTENT ANIMATION ==================== */
+.expanded-content {
+  animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  overflow: hidden;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== HYBRID TOGGLE ==================== */
+.hybrid-toggle-wrapper {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.hybrid-toggle {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+}
+
+.hybrid-toggle-btn {
+  padding: 12px 32px;
+  border: 2px solid #0A50A5;
+  background: transparent;
+  color: #0A50A5;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.hybrid-toggle-btn:first-child {
+  border-radius: 12px 0 0 12px;
+  border-right: none;
+}
+
+.hybrid-toggle-btn:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.hybrid-toggle-btn.active {
+  background: #0A50A5;
+  color: #ffffff;
+}
+
+.hybrid-toggle-btn:hover:not(.active) {
+  background: rgba(10, 80, 165, 0.08);
+}
+
+.hybrid-toggle-btn:focus-visible {
+  outline: 3px solid rgba(10, 80, 165, 0.5);
+  outline-offset: 2px;
+}
+
+.hybrid-tab-content {
+  animation: fadeIn 0.35s ease-in-out forwards;
+}
+
+.hybrid-tab-content p {
+  color: #515151;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInSection {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== RESPONSIVE: LARGE SCREENS ==================== */
+@media (max-width: 1199px) {
+  .app-dev-content {
+    max-width: 100%;
+    margin-left: 20px;
+  }
+
+  .section-bg-img {
+    width: 400px;
+    height: 340px;
+  }
+
+  .section-bg-left {
+    bottom: -40px;
+    left: -120px;
+  }
+
+  .section-bg-right {
+    top: -50px;
+    right: -100px;
+  }
+}
+
+/* ==================== RESPONSIVE: TABLETS ==================== */
+@media (max-width: 991px) {
+  .app-development-section {
+    padding: 40px 0;
+  }
+
+  .app-dev-block {
+    padding: 40px 0;
+  }
+
+  .app-dev-content {
+    max-width: 100%;
+    text-align: center;
+    margin-bottom: 30px;
+    margin-left: 0;
+  }
+
+  .android-block .col-lg-5,
+  .ios-block .col-lg-5,
+  .hybrid-block .col-lg-5,
+  .blockchain-block .col-lg-5 {
+    order: -1 !important;
+  }
+
+  .android-block .col-lg-7,
+  .ios-block .col-lg-7,
+  .hybrid-block .col-lg-7,
+  .blockchain-block .col-lg-7 {
+    order: 0 !important;
+  }
+
+  .app-dev-desc {
+    text-align: left;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  .app-dev-desc ul {
+    text-align: left;
+    display: inline-block;
+  }
+
+  .app-dev-title {
+    font-size: 28px;
+  }
+
+  .app-dev-image {
+    margin-top: 10px;
+  }
+
+  .section-bg-img {
+    display: none;
+  }
+
+  .hybrid-toggle {
+    justify-content: center;
+  }
+
+  .hybrid-tab-content {
+    text-align: left;
+  }
+}
+
+/* ==================== RESPONSIVE: MOBILE LANDSCAPE ==================== */
+@media (max-width: 767px) {
+  .app-development-section {
+    padding: 30px 0;
+  }
+
+  .app-dev-block {
+    padding: 30px 0;
+  }
+
+  .app-dev-title {
+    font-size: 24px;
+  }
+
+  .app-dev-desc {
+    font-size: 15px;
+  }
+
+  .app-dev-desc ul li {
+    font-size: 15px;
+  }
+
+  .app-dev-btn {
+    min-width: unset;
+    width: auto;
+    padding: 14px 36px;
+    height: auto;
+    font-size: 15px;
+  }
+
+  .section-image {
+    max-width: 80%;
+    margin: 0 auto;
+  }
+
+  .hybrid-toggle-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+
+/* ==================== RESPONSIVE: MOBILE PORTRAIT ==================== */
+@media (max-width: 576px) {
+  .app-dev-title {
+    font-size: 22px;
+  }
+
+  .app-dev-desc {
+    font-size: 14px;
+  }
+
+  .app-dev-desc ul li {
+    font-size: 14px;
+  }
+
+  .app-dev-btn {
+    padding: 12px 28px;
+    font-size: 14px;
+    border-radius: 16px;
+  }
+
+  .hybrid-toggle-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .section-image {
+    max-width: 90%;
+  }
+}
